@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI , Path
 import json
 
 app = FastAPI()
@@ -25,3 +25,15 @@ def view():
     data = load_data()
 
     return data
+
+
+# Viewing The data using the path parameter 
+
+@app.get('/patient/{patient_id}')                          # Path Parameter
+def view_patient(patient_id : str = Path(... , description='Patient Id in the Database',example='P001')):
+
+    data = load_data()
+
+    if patient_id in data:
+        return data[patient_id]
+    return 'Patient Not found'
